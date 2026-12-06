@@ -182,6 +182,8 @@ export interface LayoutOption {
   readonly machineId: string;
   readonly dieId?: string;
   readonly rotated: boolean;
+  /** Winding position the customer will receive (changes when rotated). */
+  readonly windingPosition: WindingPosition;
   readonly across: number;
   readonly around: number;
   readonly teeth: number;
