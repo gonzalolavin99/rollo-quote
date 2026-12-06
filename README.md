@@ -2,7 +2,7 @@
 
 Quoting and job-planning tool for flexographic **roll-label** printers: imposition (labels across/around, web width, existing vs new die), costing with waste, finished-roll calculations, and PDF quotes, 1:1 dieline proofs and production job sheets.
 
-> **Status: planning.** Full design and task backlog: [`docs/PLAN.md`](docs/PLAN.md).
+> **Status: M0 (scaffold) in progress.** Full design and task backlog: [`docs/PLAN.md`](docs/PLAN.md).
 > All data in this repository (prices, customers, materials, dies) is **fictitious**.
 
 ## What it does
@@ -28,7 +28,7 @@ e2e/              Playwright
 
 ## Development
 
-Requires Node ≥ 20 and a local PostgreSQL ≥ 15 (Docker optional).
+Requires Node 24 LTS (see `.nvmrc`) and a local PostgreSQL ≥ 17 (Docker optional).
 
 ```bash
 npm ci
