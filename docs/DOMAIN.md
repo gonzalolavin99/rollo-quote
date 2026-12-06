@@ -68,3 +68,20 @@ Same label 100 × 50 mm on press A; settings: gap around 2.5–6 mm, gap across 
 Top 5 (ties → fewer teeth, then fewer across): 120 t 2×7 · 120 t 3×7 · 104 t 2×6 · 104 t 3×6 · 88 t 2×5.
 
 The gap check uses the exact integer `repeat − around × H ≤ maxGap × around`, never a rounded gap. A 50 × 100 label (tall) has no valid gear straight; with `allowRotation` every proposal is the rotated 100 × 50 layout and the winding position changes 1 → 4.
+
+## Material and waste (RQ-06)
+
+Existing die 100 × 50 mm (2 × 5, repeat 279.4 mm, stock 220 mm), material at 620 CLP/m², 4 colours, no finishes, 10 000 labels. Settings: overs 2 %, setup 30 m/job + 10 m/colour, run waste 3 %, charge by stock width.
+
+| Step | Formula | Value |
+|---|---|---|
+| Run quantity | ⌈10 000 × 1.02⌉ | 10 200 |
+| Revolutions | ⌈10 200 / 10⌉ | 1 020 |
+| Good run | 1 020 × 279.4 mm | 284.988 m |
+| Setup waste | 30 + 4 × 10 | 70 m |
+| Run waste | ⌈284.988 m × 3 %⌉ (µm) | 8.54964 m |
+| Total | | 363.53764 m |
+| Area | ⌈220 mm × 363 537.64 mm⌉ | 79 978 281 mm² (79.98 m²) |
+| **Material cost** | ⌈79.978281 × 620⌉ | **49 587 CLP** |
+
+Each finish adds its own setup waste (demo UV varnish: +5 m). Blank labels (0 colours) pay only the per-job setup.
