@@ -384,11 +384,11 @@ One task = one PR titled `RQ-xx: …`, with tests, CI green, dependencies merged
 
 | ID | Task | Depends | Acceptance criteria |
 |---|---|---|---|
-| RQ-01 | Monorepo scaffold (workspaces, TS strict, ESLint, Prettier, vitest), CI, PR/issue templates, CODEOWNERS, Dependabot, ADRs 0001–0004 | — | All scripts pass in CI |
-| RQ-02 | `engine/units`: µm/mm/m, CLP ints, bp; safe rounding helpers | RQ-01 | Unit tests incl. rounding edge cases |
-| RQ-03 | Engine types (§6.1, §6.8), `EngineContext`, reason/warning codes, default settings fixture (fictitious values) — **no Zod in engine** | RQ-02 | Types exported; fixture typechecks |
-| RQ-04 | Existing-die matching (§6.2) | RQ-03 | Tolerance, rotation, machine compatibility tests |
-| RQ-05 | New-die proposals (§6.3) | RQ-03 | Gap distribution, across loop, scoring, infeasible reasons |
+| ✅ RQ-01 | Monorepo scaffold (workspaces, TS strict, ESLint, Prettier, vitest), CI, PR/issue templates, CODEOWNERS, Dependabot, ADRs 0001–0004 | — | All scripts pass in CI |
+| ✅ RQ-02 | `engine/units`: µm/mm/m, CLP ints, bp; safe rounding helpers | RQ-01 | Unit tests incl. rounding edge cases |
+| ✅ RQ-03 | Engine types (§6.1, §6.8), `EngineContext`, reason/warning codes, default settings fixture (fictitious values) — **no Zod in engine** | RQ-02 | Types exported; fixture typechecks |
+| ✅ RQ-04 | Existing-die matching (§6.2) | RQ-03 | Tolerance, rotation, machine compatibility tests |
+| ✅ RQ-05 | New-die proposals (§6.3) | RQ-03 | Gap distribution, across loop, scoring, infeasible reasons |
 | RQ-06 | Material & waste (§6.4) incl. overs | RQ-03 | Hand-computed examples in DOMAIN.md + tests |
 | RQ-07 | Golden test harness (load, run, diff with readable output) + first 10 scenarios | RQ-06 | `npm test` runs goldens |
 | RQ-08 | Plates, ink, press, finishing, rewind (§6.5) | RQ-06 | Each with formula + inputs in CostLine |

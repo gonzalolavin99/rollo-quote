@@ -7,6 +7,13 @@ updates:
     groups:
       dev-tooling:
         dependency-type: development
+    ignore:
+      # typescript-eslint supports TypeScript < 6.1; revisit when it adds TS 7.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
+      # Keep Node types aligned with the runtime in .nvmrc (Node 24).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

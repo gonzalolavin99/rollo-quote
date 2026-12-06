@@ -37,3 +37,34 @@ Ties in score are broken by fewer teeth (cheaper die), then fewer across (simple
 ### Matching an existing die (§6.2)
 
 A die is a candidate when shape matches, corner radius (rounded rect) and both sizes are within ±0.5 mm. With `allowRotation`, W and H may be swapped; the delivered winding position then changes by turning the artwork 90° clockwise (top → left → bottom → right): position 1 → 4, 5 → 8. **Convention pending owner validation.** Candidates that match but cannot run are still returned with reasons (`TOO_MANY_COLORS`, `WEB_TOO_WIDE`, `WEB_TOO_NARROW`, `NO_STOCK_WIDTH`, `MACHINE_INACTIVE`).
+
+## New-die proposals (RQ-05)
+
+Same label 100 × 50 mm on press A; settings: gap around 2.5–6 mm, gap across 3 mm, edge trim 4 mm, max 12 across, top 5.
+
+**Around per gear** — `around = ⌊repeat / (H + 2.5)⌋`, accepted if `(repeat − around × H) / around ≤ 6 mm`:
+
+| Teeth | Repeat (mm) | Around | Gap around (mm) | Valid |
+|---|---|---|---|---|
+| 64 | 203.2 | 3 | 17.73 | ✗ |
+| 72 | 228.6 | 4 | 7.15 | ✗ |
+| 80 | 254.0 | 4 | 13.50 | ✗ |
+| **88** | 279.4 | 5 | 5.88 | ✓ |
+| 96 | 304.8 | 5 | 10.96 | ✗ |
+| **104** | 330.2 | 6 | 5.03 | ✓ |
+| 112 | 355.6 | 6 | 9.27 | ✗ |
+| **120** | 381.0 | 7 | 4.43 | ✓ |
+
+**Across** — web 108 / 211 / 314 mm for 1 / 2 / 3 across → stock 170 / 220 / 330 mm; 4 across (417 mm) exceeds the press.
+
+**Scores** (mm² per 1 000 labels, rounded up):
+
+| | 1 across | 2 across | 3 across |
+|---|---|---|---|
+| 88 t × 5 | 9 499 600 | 6 146 800 | 6 146 800 |
+| 104 t × 6 | 9 355 667 | 6 053 667 | 6 053 667 |
+| 120 t × 7 | 9 252 858 | **5 987 143** | 5 987 143 |
+
+Top 5 (ties → fewer teeth, then fewer across): 120 t 2×7 · 120 t 3×7 · 104 t 2×6 · 104 t 3×6 · 88 t 2×5.
+
+The gap check uses the exact integer `repeat − around × H ≤ maxGap × around`, never a rounded gap. A 50 × 100 label (tall) has no valid gear straight; with `allowRotation` every proposal is the rotated 100 × 50 layout and the winding position changes 1 → 4.
