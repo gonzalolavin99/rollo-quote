@@ -1,0 +1,13 @@
+{
+  "name": "@rollo-quote/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure imposition and costing engine (zero runtime dependencies)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

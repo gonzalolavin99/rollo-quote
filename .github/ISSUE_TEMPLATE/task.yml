@@ -1,0 +1,21 @@
+name: Backlog task
+description: A task from docs/PLAN.md §12
+labels: [task]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Task id
+      placeholder: RQ-05
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on

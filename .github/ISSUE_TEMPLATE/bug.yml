@@ -1,0 +1,20 @@
+name: Bug
+description: A wrong number, a crash or broken behaviour
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Quote input / steps to reproduce
+      description: Use fictitious data only.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Engine version / commit

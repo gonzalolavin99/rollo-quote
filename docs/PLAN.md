@@ -87,7 +87,7 @@ Single company, few internal users (owner + sales + production).
 | Web | `apps/web` — React 19 + Vite + TanStack Query + React Hook Form + Tailwind 4 (shadcn/ui optional) |
 | Auth | Local users, `argon2id` hashes, httpOnly `SameSite=Lax` session cookie backed by a `sessions` table, roles `admin` / `sales` / `production` |
 | Tests | vitest (engine, pdf, api with a real local Postgres), fast-check, Playwright E2E + axe |
-| Tooling | TypeScript 6 strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), ESLint 9 flat config + typescript-eslint, Prettier |
+| Tooling | TypeScript 6 strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), ESLint 10 flat config + typescript-eslint, Prettier |
 | CI | GitHub Actions: lint · typecheck · test · coverage; Postgres service from RQ-14 (O5) |
 
 Everything must run **offline** on a laptop: `docker` is optional — a native local Postgres must work (document both).
